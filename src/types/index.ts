@@ -28,3 +28,10 @@ export interface Appointment {
 
 // Randevu eklerken id ve durum otomatik atanır
 export type NewAppointment = Omit<Appointment, 'id' | 'status'>;
+
+// Nager.Date resmi tatil API'sinin döndürdüğü kayıt (kullandığımız alanlar)
+export interface PublicHoliday {
+  date: string; // '2026-01-01'
+  localName: string;
+  name: string;
+}

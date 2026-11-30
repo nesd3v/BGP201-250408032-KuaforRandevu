@@ -6,16 +6,25 @@ import { DayOption } from '../utils/dateUtils';
 interface DateCardProps {
   day: DayOption;
   selected: boolean;
+  disabled?: boolean; // resmi tatil: seçilemez
   onPress: () => void;
 }
 
-// Gün seçimi için dikey kart: üstte gün adı, ortada gün numarası, altta ay
-export default function DateCard({ day, selected, onPress }: DateCardProps) {
+// Gün seçimi için dikey kart: üstte gün adı, ortada gün numarası, altta ay (tatilse "Tatil")
+export default function DateCard({ day, selected, disabled = false, onPress }: DateCardProps) {
   return (
-    <Pressable onPress={onPress} style={[styles.card, selected && styles.selected]}>
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      style={[styles.card, selected && styles.selected, disabled && styles.disabled]}
+    >
       <Text style={[styles.dayName, selected && styles.selectedText]}>{day.label}</Text>
       <Text style={[styles.dayNumber, selected && styles.selectedText]}>{day.dayNumber}</Text>
-      <Text style={[styles.month, selected && styles.selectedText]}>{day.month}</Text>
+      <Text
+        style={[styles.month, selected && styles.selectedText, disabled && styles.holidayText]}
+      >
+        {disabled ? 'Tatil' : day.month}
+      </Text>
     </Pressable>
   );
 }
@@ -33,6 +42,7 @@ const styles = StyleSheet.create({
     ...SHADOW.card,
   },
   selected: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
+  disabled: { opacity: 0.5, backgroundColor: COLORS.background },
   dayName: { fontSize: FONT_SIZES.small, color: COLORS.textLight },
   dayNumber: {
     fontSize: FONT_SIZES.title,
@@ -41,5 +51,6 @@ const styles = StyleSheet.create({
     marginVertical: SPACING.xs,
   },
   month: { fontSize: FONT_SIZES.small, color: COLORS.textLight },
+  holidayText: { color: COLORS.danger, fontWeight: '700' },
   selectedText: { color: COLORS.white },
 });

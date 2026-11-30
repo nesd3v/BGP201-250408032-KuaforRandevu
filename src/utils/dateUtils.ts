@@ -22,6 +22,12 @@ export function formatDate(d: Date): string {
   return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
 }
 
+// API'den gelen '2026-01-01' biçimini '01.01.2026' biçimine çevirir.
+export function apiDateToDisplay(apiDate: string): string {
+  const [year, month, day] = apiDate.split('-');
+  return `${day}.${month}.${year}`;
+}
+
 // Bugünden başlayarak ileriye doğru günleri üretir (Pazar kapalı sayılır).
 export function getNextDays(count: number): DayOption[] {
   const result: DayOption[] = [];

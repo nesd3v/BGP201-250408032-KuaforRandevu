@@ -1,8 +1,11 @@
 import React, { useRef, useState } from 'react';
 import {
+  ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Platform,
+  Pressable,
+  RefreshControl,
   ScrollView,
   StyleSheet,
   Text,
@@ -16,18 +19,22 @@ import FormInput, { TextInputRef } from '../components/FormInput';
 import { COLORS, FONT_SIZES, SPACING } from '../constants/theme';
 import { MOCK_SERVICES, TIME_SLOTS } from '../constants/mockServices';
 import { useAppointments } from '../context/AppointmentsContext';
+import { useHolidays } from '../hooks/useHolidays';
 import { RootStackParamList } from '../navigation/types';
 import { getNextDays } from '../utils/dateUtils';
 import { validateName, validatePhone } from '../utils/validation';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Booking'>;
 
-const DAYS = getNextDays(6);
+const DAYS = getNextDays(8);
 
 export default function BookingScreen({ route, navigation }: Props) {
   const { serviceId } = route.params;
   const service = MOCK_SERVICES.find((s) => s.id === serviceId);
   const { addAppointment } = useAppointments();
+
+  // 10. hafta: resmi tatil günlerini harici API'den çek (yükleniyor / hata durumları)
+  const { holidays, loading: holidaysLoading, error: holidaysError, refresh } = useHolidays();
 
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
@@ -82,19 +89,35 @@ export default function BookingScreen({ route, navigation }: Props) {
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        refreshControl={<RefreshControl refreshing={holidaysLoading} onRefresh={refresh} />}
+      >
         <Text style={styles.title}>{service.name}</Text>
         <Text style={styles.summary}>
           {service.durationMin} dk · {service.price} ₺
         </Text>
 
         <Text style={styles.label}>Gün seçin</Text>
+        {holidaysLoading && (
+          <View style={styles.statusRow}>
+            <ActivityIndicator size="small" color={COLORS.primary} />
+            <Text style={styles.statusText}>Resmi tatil günleri kontrol ediliyor...</Text>
+          </View>
+        )}
+        {holidaysError && (
+          <Pressable onPress={refresh}>
+            <Text style={styles.errorText}>{holidaysError} (Tekrar denemek için dokunun)</Text>
+          </Pressable>
+        )}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.dateRow}>
           {DAYS.map((d) => (
             <DateCard
               key={d.date}
               day={d}
               selected={selectedDate === d.date}
+              disabled={holidays[d.date] !== undefined}
               onPress={() => setSelectedDate(d.date)}
             />
           ))}
@@ -158,4 +181,7 @@ const styles = StyleSheet.create({
   },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: SPACING.sm },
   dateRow: { marginBottom: SPACING.md },
+  statusRow: { flexDirection: 'row', alignItems: 'center', marginBottom: SPACING.sm },
+  statusText: { fontSize: FONT_SIZES.small, color: COLORS.textLight, marginLeft: SPACING.sm },
+  errorText: { fontSize: FONT_SIZES.small, color: COLORS.danger, marginBottom: SPACING.sm },
 });
