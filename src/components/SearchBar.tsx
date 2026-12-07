@@ -1,7 +1,6 @@
 import React from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
+import { BORDER_WIDTH, COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
 
 interface SearchBarProps {
   value: string;
@@ -9,10 +8,10 @@ interface SearchBarProps {
   placeholder?: string;
 }
 
+// İnce çerçeveli arama alanı
 export default function SearchBar({ value, onChangeText, placeholder = 'Ara...' }: SearchBarProps) {
   return (
     <View style={styles.wrap}>
-      <Ionicons name="search-outline" size={20} color={COLORS.textLight} />
       <TextInput
         style={styles.input}
         value={value}
@@ -28,18 +27,14 @@ export default function SearchBar({ value, onChangeText, placeholder = 'Ara...' 
 
 const styles = StyleSheet.create({
   wrap: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: COLORS.card,
-    borderWidth: 1,
+    borderWidth: BORDER_WIDTH,
     borderColor: COLORS.border,
-    borderRadius: RADIUS.pill,
+    borderRadius: RADIUS.sm,
+    backgroundColor: COLORS.card,
     paddingHorizontal: SPACING.md,
   },
   input: {
-    flex: 1,
-    paddingVertical: SPACING.sm + 2,
-    marginLeft: SPACING.sm,
+    paddingVertical: SPACING.md,
     fontSize: FONT_SIZES.body,
     color: COLORS.text,
   },

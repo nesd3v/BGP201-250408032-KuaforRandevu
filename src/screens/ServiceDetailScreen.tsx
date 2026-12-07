@@ -1,15 +1,14 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import CustomButton from '../components/CustomButton';
-import { CATEGORY_ICONS } from '../constants/categoryIcons';
-import { COLORS, FONT_SIZES, RADIUS, SHADOW, SPACING } from '../constants/theme';
+import { BORDER_WIDTH, COLORS, FONT_SIZES, FONTS, SPACING } from '../constants/theme';
 import { MOCK_SERVICES } from '../constants/mockServices';
 import { RootStackParamList } from '../navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ServiceDetail'>;
 
+// Hizmet detayı: kategori, serif ad, açıklama ve altın çizgili bilgi tablosu.
 export default function ServiceDetailScreen({ route, navigation }: Props) {
   const { serviceId } = route.params;
   const service = MOCK_SERVICES.find((s) => s.id === serviceId);
@@ -24,30 +23,23 @@ export default function ServiceDetailScreen({ route, navigation }: Props) {
 
   return (
     <View style={styles.container}>
-      <View style={styles.card}>
-        <View style={styles.iconWrap}>
-          <Ionicons name={CATEGORY_ICONS[service.category]} size={30} color={COLORS.primary} />
-        </View>
-        <Text style={styles.category}>{service.category.toUpperCase()}</Text>
-        <Text style={styles.name}>{service.name}</Text>
-        <Text style={styles.description}>{service.description}</Text>
-      </View>
+      <Text style={styles.kicker}>{service.category.toUpperCase()}</Text>
+      <Text style={styles.name}>{service.name}</Text>
+      <Text style={styles.description}>{service.description}</Text>
 
-      <View style={styles.infoRow}>
-        <View style={styles.infoTile}>
-          <Ionicons name="time-outline" size={20} color={COLORS.primary} />
-          <Text style={styles.infoValue}>{service.durationMin} dk</Text>
-          <Text style={styles.infoLabel}>Süre</Text>
+      <View style={styles.table}>
+        <View style={styles.tableRow}>
+          <Text style={styles.tableLabel}>Süre</Text>
+          <Text style={styles.tableValue}>{service.durationMin} dakika</Text>
         </View>
-        <View style={styles.infoTile}>
-          <Ionicons name="pricetag-outline" size={20} color={COLORS.primary} />
-          <Text style={styles.infoValue}>{service.price} ₺</Text>
-          <Text style={styles.infoLabel}>Fiyat</Text>
+        <View style={styles.tableRow}>
+          <Text style={styles.tableLabel}>Ücret</Text>
+          <Text style={styles.tableValueAccent}>{service.price} ₺</Text>
         </View>
       </View>
 
       <CustomButton
-        title="Bu Hizmet İçin Randevu Al"
+        title="Randevu Al"
         onPress={() => navigation.navigate('Booking', { serviceId: service.id })}
       />
     </View>
@@ -55,49 +47,38 @@ export default function ServiceDetailScreen({ route, navigation }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.background, padding: SPACING.md },
-  card: {
-    backgroundColor: COLORS.card,
-    padding: SPACING.lg,
-    borderRadius: RADIUS.lg,
-    ...SHADOW.card,
-  },
-  iconWrap: {
-    width: 60,
-    height: 60,
-    borderRadius: RADIUS.pill,
-    backgroundColor: COLORS.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  category: {
+  container: { flex: 1, backgroundColor: COLORS.background, padding: SPACING.lg },
+  kicker: {
     fontSize: FONT_SIZES.small,
+    fontWeight: '600',
+    letterSpacing: 3,
     color: COLORS.accent,
-    fontWeight: '700',
-    letterSpacing: 1.2,
-    marginTop: SPACING.md,
   },
-  name: { fontSize: FONT_SIZES.title, fontWeight: '700', color: COLORS.text, marginTop: SPACING.xs },
+  name: {
+    fontSize: FONT_SIZES.title,
+    fontFamily: FONTS.serif,
+    color: COLORS.text,
+    marginTop: SPACING.xs,
+  },
   description: {
     fontSize: FONT_SIZES.body,
     color: COLORS.textLight,
-    marginTop: SPACING.sm,
-    lineHeight: 22,
+    marginTop: SPACING.md,
+    lineHeight: 23,
   },
-  infoRow: { flexDirection: 'row', marginVertical: SPACING.md },
-  infoTile: {
-    flex: 1,
-    backgroundColor: COLORS.card,
-    borderRadius: RADIUS.md,
-    padding: SPACING.md,
-    marginRight: SPACING.sm,
-    ...SHADOW.card,
+  table: {
+    borderTopWidth: BORDER_WIDTH,
+    borderTopColor: COLORS.border,
+    marginTop: SPACING.xl,
   },
-  infoValue: {
-    fontSize: FONT_SIZES.subtitle,
-    fontWeight: '700',
-    color: COLORS.text,
-    marginTop: SPACING.sm,
+  tableRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: SPACING.md,
+    borderBottomWidth: BORDER_WIDTH,
+    borderBottomColor: COLORS.border,
   },
-  infoLabel: { fontSize: FONT_SIZES.small, color: COLORS.textLight, marginTop: SPACING.xs },
+  tableLabel: { fontSize: FONT_SIZES.body, color: COLORS.textLight },
+  tableValue: { fontSize: FONT_SIZES.body, color: COLORS.text },
+  tableValueAccent: { fontSize: FONT_SIZES.body, fontFamily: FONTS.serif, color: COLORS.accent },
 });

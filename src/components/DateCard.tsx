@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { COLORS, FONT_SIZES, RADIUS, SHADOW, SPACING } from '../constants/theme';
+import { BORDER_WIDTH, COLORS, FONT_SIZES, FONTS, RADIUS, SPACING } from '../constants/theme';
 import { DayOption } from '../utils/dateUtils';
 
 interface DateCardProps {
@@ -10,7 +10,7 @@ interface DateCardProps {
   onPress: () => void;
 }
 
-// Gün seçimi için dikey kart: üstte gün adı, ortada gün numarası, altta ay (tatilse "Tatil")
+// Gün kutusu. Seçiliyken altın olur. Tatilse "Tatil" yazar.
 export default function DateCard({ day, selected, disabled = false, onPress }: DateCardProps) {
   return (
     <Pressable
@@ -20,9 +20,7 @@ export default function DateCard({ day, selected, disabled = false, onPress }: D
     >
       <Text style={[styles.dayName, selected && styles.selectedText]}>{day.label}</Text>
       <Text style={[styles.dayNumber, selected && styles.selectedText]}>{day.dayNumber}</Text>
-      <Text
-        style={[styles.month, selected && styles.selectedText, disabled && styles.holidayText]}
-      >
+      <Text style={[styles.month, selected && styles.selectedText, disabled && styles.holidayText]}>
         {disabled ? 'Tatil' : day.month}
       </Text>
     </Pressable>
@@ -31,26 +29,30 @@ export default function DateCard({ day, selected, disabled = false, onPress }: D
 
 const styles = StyleSheet.create({
   card: {
-    width: 64,
+    width: 70,
     paddingVertical: SPACING.md,
     alignItems: 'center',
-    borderRadius: RADIUS.md,
-    borderWidth: 1,
+    borderWidth: BORDER_WIDTH,
+    borderRadius: RADIUS.sm,
     borderColor: COLORS.border,
     backgroundColor: COLORS.card,
     marginRight: SPACING.sm,
-    ...SHADOW.card,
   },
   selected: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
-  disabled: { opacity: 0.5, backgroundColor: COLORS.background },
-  dayName: { fontSize: FONT_SIZES.small, color: COLORS.textLight },
+  disabled: { opacity: 0.4 },
+  dayName: {
+    fontSize: FONT_SIZES.small,
+    color: COLORS.textLight,
+    letterSpacing: 1,
+    textTransform: 'uppercase',
+  },
   dayNumber: {
     fontSize: FONT_SIZES.title,
-    fontWeight: '700',
+    fontFamily: FONTS.serif,
     color: COLORS.text,
     marginVertical: SPACING.xs,
   },
   month: { fontSize: FONT_SIZES.small, color: COLORS.textLight },
-  holidayText: { color: COLORS.danger, fontWeight: '700' },
-  selectedText: { color: COLORS.white },
+  holidayText: { color: COLORS.danger, fontWeight: '600' },
+  selectedText: { color: COLORS.onPrimary },
 });

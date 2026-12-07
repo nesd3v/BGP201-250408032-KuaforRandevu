@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, TextInput, TextInputProps, View } from 'react-native';
-import { COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
+import { BORDER_WIDTH, COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
 
 // TextInput referansının tipi (bir sonraki kutuya odaklanmak için)
 export type TextInputRef = React.ComponentRef<typeof TextInput>;
@@ -8,9 +8,10 @@ export type TextInputRef = React.ComponentRef<typeof TextInput>;
 interface FormInputProps extends TextInputProps {
   label: string;
   error?: string | null; // doluysa kırmızı uyarı gösterilir
-  inputRef?: React.RefObject<TextInputRef | null>;
+  inputRef?: React.RefObject<TextInputRef | null>; // "sonraki kutuya geç" için
 }
 
+// İnce çerçeveli giriş kutusu. Etiket altın renkli küçük harflerle üstte.
 export default function FormInput({ label, error, inputRef, style, ...rest }: FormInputProps) {
   return (
     <View style={styles.wrap}>
@@ -31,15 +32,17 @@ const styles = StyleSheet.create({
   label: {
     fontSize: FONT_SIZES.small,
     fontWeight: '600',
-    color: COLORS.text,
+    color: COLORS.accent,
+    letterSpacing: 1,
+    textTransform: 'uppercase',
     marginBottom: SPACING.xs,
   },
   input: {
     backgroundColor: COLORS.card,
-    borderWidth: 1,
+    borderWidth: BORDER_WIDTH,
     borderColor: COLORS.border,
     borderRadius: RADIUS.sm,
-    paddingVertical: SPACING.sm + 2,
+    paddingVertical: SPACING.md,
     paddingHorizontal: SPACING.md,
     fontSize: FONT_SIZES.body,
     color: COLORS.text,

@@ -9,7 +9,7 @@ export default function App() {
     <SafeAreaProvider>
       <AppointmentsProvider>
         <AppNavigator />
-        <StatusBar style="dark" />
+        <StatusBar style="light" />
       </AppointmentsProvider>
     </SafeAreaProvider>
   );

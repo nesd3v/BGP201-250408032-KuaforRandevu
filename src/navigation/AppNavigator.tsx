@@ -1,7 +1,7 @@
 import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, DarkTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { COLORS } from '../constants/theme';
+import { COLORS, FONTS } from '../constants/theme';
 import BookingScreen from '../screens/BookingScreen';
 import ServiceDetailScreen from '../screens/ServiceDetailScreen';
 import TabNavigator from './TabNavigator';
@@ -9,16 +9,23 @@ import { RootStackParamList } from './types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
+const navTheme = {
+  ...DarkTheme,
+  colors: { ...DarkTheme.colors, background: COLORS.background, card: COLORS.background },
+};
+
+// Alt menü (sekmeler) + üstüne açılan hizmet detayı ve randevu ekranları
 export default function AppNavigator() {
   return (
-    <NavigationContainer>
+    <NavigationContainer theme={navTheme}>
       <Stack.Navigator
         screenOptions={{
           headerStyle: { backgroundColor: COLORS.background },
           headerShadowVisible: false,
-          headerTitleStyle: { fontWeight: '700', color: COLORS.text },
-          headerTintColor: COLORS.text,
-          headerBackButtonDisplayMode: 'minimal', // geri okunun yanında yazı gösterme
+          headerTitleStyle: { fontFamily: FONTS.serif, color: COLORS.text },
+          headerTintColor: COLORS.primary,
+          headerBackButtonDisplayMode: 'minimal',
+          contentStyle: { backgroundColor: COLORS.background },
         }}
       >
         <Stack.Screen name="MainTabs" component={TabNavigator} options={{ headerShown: false }} />

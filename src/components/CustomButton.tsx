@@ -1,8 +1,9 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
+import { BORDER_WIDTH, COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
 
-type Variant = 'primary' | 'outline' | 'danger' | 'light';
+// Altın dolgulu ana buton ya da ince altın çerçeveli ikincil buton.
+type Variant = 'primary' | 'outline' | 'light' | 'danger';
 
 interface CustomButtonProps {
   title: string;
@@ -10,13 +11,6 @@ interface CustomButtonProps {
   variant?: Variant;
   disabled?: boolean;
 }
-
-const TEXT_COLORS: Record<Variant, string> = {
-  primary: COLORS.white,
-  danger: COLORS.white,
-  outline: COLORS.primary,
-  light: COLORS.primary,
-};
 
 export default function CustomButton({
   title,
@@ -28,30 +22,41 @@ export default function CustomButton({
     <Pressable
       onPress={onPress}
       disabled={disabled}
-      style={({ pressed }) => [
-        styles.base,
-        styles[variant],
-        pressed && styles.pressed,
-        disabled && styles.disabled,
-      ]}
+      style={[styles.base, VARIANT_STYLES[variant], disabled && styles.disabled]}
     >
-      <Text style={[styles.text, { color: TEXT_COLORS[variant] }]}>{title}</Text>
+      <Text style={[styles.text, TEXT_STYLES[variant]]}>{title}</Text>
     </Pressable>
   );
 }
 
+const VARIANT_STYLES = {
+  primary: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
+  outline: { backgroundColor: 'transparent', borderColor: COLORS.primary },
+  light: { backgroundColor: COLORS.card, borderColor: COLORS.border },
+  danger: { backgroundColor: 'transparent', borderColor: COLORS.danger },
+};
+
+const TEXT_STYLES = {
+  primary: { color: COLORS.onPrimary },
+  outline: { color: COLORS.primary },
+  light: { color: COLORS.text },
+  danger: { color: COLORS.danger },
+};
+
 const styles = StyleSheet.create({
   base: {
+    borderWidth: BORDER_WIDTH,
+    borderRadius: RADIUS.sm,
     paddingVertical: SPACING.md,
     paddingHorizontal: SPACING.lg,
-    borderRadius: RADIUS.pill,
     alignItems: 'center',
+    marginTop: SPACING.md,
   },
-  primary: { backgroundColor: COLORS.primary },
-  danger: { backgroundColor: COLORS.danger },
-  light: { backgroundColor: COLORS.white },
-  outline: { backgroundColor: 'transparent', borderWidth: 1.5, borderColor: COLORS.primary },
-  pressed: { opacity: 0.85 },
   disabled: { opacity: 0.4 },
-  text: { fontSize: FONT_SIZES.body, fontWeight: '600' },
+  text: {
+    fontSize: FONT_SIZES.small,
+    fontWeight: '600',
+    letterSpacing: 2,
+    textTransform: 'uppercase',
+  },
 });

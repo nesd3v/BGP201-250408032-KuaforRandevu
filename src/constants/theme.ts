@@ -1,24 +1,28 @@
-import { ViewStyle } from 'react-native';
+import { Platform, ViewStyle } from 'react-native';
 
-// Tüm renkler, boşluklar ve yazı boyutları burada tutulur.
-// Ekranlarda renk/boyut tek tek yazılmaz, bu dosyadan alınır.
+// Koyu lüks tema: lacivert zemin, sıcak altın vurgu, büyük serif başlıklar.
 
 export const COLORS = {
-  primary: '#2F4A43', // koyu adaçayı yeşili (ana renk)
-  primaryLight: '#E7EEEA', // ana rengin çok açık tonu
-  accent: '#C8A15B', // altın vurgu
-  background: '#F7F5F0',
-  card: '#FFFFFF',
-  text: '#1E2321',
-  textLight: '#6B7370',
-  border: '#E6E2D9',
-  success: '#2E7D32',
-  successLight: '#E3F1E4',
-  danger: '#C62828',
-  dangerLight: '#FBE4E4',
+  primary: '#C9A96E', // altın (ana buton, aktif sekme)
+  primaryLight: '#1E2A40', // seçili zemin tonu
+  accent: '#C9A96E', // altın vurgu
+  onPrimary: '#0F1724', // altın üstündeki yazı
+  background: '#0F1724', // gece lacivertı
+  card: '#172234',
+  text: '#F4EFE6', // kırık beyaz
+  textLight: '#9AA3B2',
+  border: '#2A3650',
   white: '#FFFFFF',
-  whiteSoft: 'rgba(255,255,255,0.75)',
+  success: '#7FBF9A',
+  successLight: '#1B3328',
+  danger: '#D9776B',
+  dangerLight: '#3A2020',
+  yellow: '#C9A96E',
+  pink: '#172234',
+  lime: '#172234',
 } as const;
+
+export const BORDER_WIDTH = 1;
 
 export const SPACING = {
   xs: 4,
@@ -29,27 +33,25 @@ export const SPACING = {
 } as const;
 
 export const FONT_SIZES = {
-  small: 13,
-  body: 16,
+  small: 12,
+  body: 15,
   subtitle: 18,
-  title: 24,
-  hero: 30,
+  title: 28,
+  hero: 40,
+} as const;
+
+// Serif başlıklar için sistem fontu
+export const FONTS = {
+  serif: Platform.select({ ios: 'Georgia', android: 'serif', default: 'serif' }) as string,
 } as const;
 
 export const RADIUS = {
-  sm: 8,
-  md: 16,
-  lg: 24,
+  sm: 4,
+  md: 4,
+  lg: 6,
   pill: 999,
 } as const;
 
-// Kartlara hafif gölge
 export const SHADOW: { card: ViewStyle } = {
-  card: {
-    shadowColor: '#000000',
-    shadowOpacity: 0.06,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 3 },
-    elevation: 2,
-  },
+  card: {},
 };
