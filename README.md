@@ -13,8 +13,8 @@ randevularını görmesini ve iptal etmesini sağlayan React Native mobil uygula
 - [x] Hafta 6: `useState` + `useContext` ile paylaşılan randevu verisi
 - [x] Hafta 7: Stack + Bottom Tab navigasyonu
 - [x] Hafta 9: Randevu formu ve doğrulama
-- [ ] Hafta 10: Resmi tatil API'si (kapalı günler)
-- [ ] Hafta 11: FlatList + arama/filtreleme
+- [x] Hafta 10: Resmi tatil API'si (kapalı günler)
+- [x] Hafta 11: FlatList + arama/filtreleme
 - [ ] Hafta 12: Firebase Authentication + Firestore (ekle/listele/güncelle/sil)
 - [ ] Hafta 13: Hata/yükleniyor/boş liste durumları, (bonus) fotoğraf
 
@@ -32,8 +32,8 @@ Telefonda Expo Go ile QR kodu okutun veya Android emülatöründe `a` tuşuna ba
 ## Yapay zekâ kullanım beyanı
 
 Bu projeyi geliştirirken yardımcı araç olarak Claude (Anthropic) kullandım.
-Claude'dan proje iskeletini, ekranların ve bileşenlerin kodlarını ve
-tasarım düzenlemelerini hazırlamasını, ayrıca Git ve Expo kullanırken
+Claude'dan proje iskeletini, ekranların ve bileşenlerin kodlarında yardım ve
+tasarım düzenlemelerin de fikir sorup, ayrıca Git ve Expo kullanırken
 karşılaştığım hatalarda yönlendirme yapmasını istedim.
 
 Konuyu seçmek, kodu projeye eklemek, uygulamayı telefonda denemek, tasarım
