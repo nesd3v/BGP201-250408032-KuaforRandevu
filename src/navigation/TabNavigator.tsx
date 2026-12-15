@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { BORDER_WIDTH, COLORS, FONT_SIZES, FONTS } from '../constants/theme';
 import AppointmentsScreen from '../screens/AppointmentsScreen';
 import HomeScreen from '../screens/HomeScreen';
+import ProfileScreen from '../screens/ProfileScreen';
 import ServicesScreen from '../screens/ServicesScreen';
 import { TabParamList } from './types';
 
@@ -15,6 +16,7 @@ const TAB_ICONS: Record<keyof TabParamList, IconName> = {
   Home: 'home-outline',
   Services: 'cut-outline',
   Appointments: 'calendar-outline',
+  Profile: 'person-outline',
 };
 
 // Alt menü: koyu zemin, ince üst çizgi, altın aktif sekme
@@ -46,6 +48,7 @@ export default function TabNavigator() {
         component={AppointmentsScreen}
         options={{ title: 'Randevularım' }}
       />
+      <Tab.Screen name="Profile" component={ProfileScreen} options={{ title: 'Profil' }} />
     </Tab.Navigator>
   );
 }

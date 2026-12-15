@@ -7,10 +7,11 @@ import CustomButton from './CustomButton';
 interface AppointmentCardProps {
   appointment: Appointment;
   onCancel: () => void;
+  onDelete: () => void;
 }
 
-// Randevu kartı: ince çerçeve, serif başlık, altın tarih satırı.
-export default function AppointmentCard({ appointment, onCancel }: AppointmentCardProps) {
+// Randevu kartı: aktifse iptal, iptal edilmişse silme butonu gösterir.
+export default function AppointmentCard({ appointment, onCancel, onDelete }: AppointmentCardProps) {
   const isActive = appointment.status === 'Aktif';
   return (
     <View style={styles.card}>
@@ -28,7 +29,11 @@ export default function AppointmentCard({ appointment, onCancel }: AppointmentCa
         <Text style={styles.price}>{appointment.price} ₺</Text>
       </View>
       {appointment.note.length > 0 && <Text style={styles.note}>Not: {appointment.note}</Text>}
-      {isActive && <CustomButton title="Randevuyu İptal Et" variant="outline" onPress={onCancel} />}
+      {isActive ? (
+        <CustomButton title="Randevuyu İptal Et" variant="outline" onPress={onCancel} />
+      ) : (
+        <CustomButton title="Kaydı Sil" variant="danger" onPress={onDelete} />
+      )}
     </View>
   );
 }
@@ -43,12 +48,7 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.md,
   },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  name: {
-    fontSize: FONT_SIZES.subtitle,
-    fontFamily: FONTS.serif,
-    color: COLORS.text,
-    flex: 1,
-  },
+  name: { fontSize: FONT_SIZES.subtitle, fontFamily: FONTS.serif, color: COLORS.text, flex: 1 },
   status: {
     fontSize: FONT_SIZES.small,
     fontWeight: '600',

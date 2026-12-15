@@ -60,7 +60,7 @@ export default function BookingScreen({ route, navigation }: Props) {
 
   const canConfirm = selectedDate !== null && selectedTime !== null;
 
-  const handleConfirm = () => {
+  const handleConfirm = async () => {
     if (!selectedDate || !selectedTime) return;
 
     const nErr = validateName(name);
@@ -69,16 +69,22 @@ export default function BookingScreen({ route, navigation }: Props) {
     setPhoneError(pErr);
     if (nErr || pErr) return; // hatalı girişte kaydetme, uyarıları göster
 
-    addAppointment({
-      serviceId: service.id,
-      serviceName: service.name,
-      date: selectedDate,
-      time: selectedTime,
-      price: service.price,
-      customerName: name.trim(),
-      phone: phone.replace(/\s/g, ''),
-      note: note.trim(),
-    });
+    try {
+      // 12. hafta: randevu Firestore'a yazılır ve bitene kadar beklenir
+      await addAppointment({
+        serviceId: service.id,
+        serviceName: service.name,
+        date: selectedDate,
+        time: selectedTime,
+        price: service.price,
+        customerName: name.trim(),
+        phone: phone.replace(/\s/g, ''),
+        note: note.trim(),
+      });
+    } catch {
+      Alert.alert('Hata', 'Randevu kaydedilemedi. İnternet bağlantınızı kontrol edin.');
+      return;
+    }
     Alert.alert('Randevu oluşturuldu', `${service.name} - ${selectedDate} ${selectedTime}`);
     navigation.navigate('MainTabs', { screen: 'Appointments' });
   };

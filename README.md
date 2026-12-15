@@ -15,7 +15,7 @@ randevularını görmesini ve iptal etmesini sağlayan React Native mobil uygula
 - [x] Hafta 9: Randevu formu ve doğrulama
 - [x] Hafta 10: Resmi tatil API'si (kapalı günler)
 - [x] Hafta 11: FlatList + arama/filtreleme
-- [ ] Hafta 12: Firebase Authentication + Firestore (ekle/listele/güncelle/sil)
+- [x] Hafta 12: Firebase Authentication (kayıt/giriş/çıkış) + Firestore (ekle/listele/güncelle/sil)
 - [ ] Hafta 13: Hata/yükleniyor/boş liste durumları, (bonus) fotoğraf
 
 ## Kullanılan kütüphaneler ve API'ler
@@ -34,7 +34,9 @@ Telefonda Expo Go ile QR kodu okutun veya Android emülatöründe `a` tuşuna ba
 Bu projeyi geliştirirken yardımcı araç olarak Claude (Anthropic) kullandım.
 Claude'dan proje iskeletini, ekranların ve bileşenlerin kodlarında yardım ve
 tasarım düzenlemelerin de fikir sorup, ayrıca Git ve Expo kullanırken
-karşılaştığım hatalarda yönlendirme yapmasını istedim.
+karşılaştığım hatalarda yönlendirme yapmasını istedim. 12. haftada Firebase
+bağlantısı, kimlik doğrulama (giriş/kayıt/çıkış), Firestore ile randevu
+ekleme/listeleme/iptal/silme ve Profil ekranı kodları da Claude yardımıyla yazıldı.
 
 Konuyu seçmek, kodu projeye eklemek, uygulamayı telefonda denemek, tasarım
 kararlarını vermek ve GitHub'a yüklemek bana aittir. Her hafta eklenen yeni

@@ -14,7 +14,9 @@ export interface Service {
 export type AppointmentStatus = 'Aktif' | 'İptal';
 
 export interface Appointment {
-  id: string;
+  id: string; // Firestore belge kimliği
+  userId: string; // randevuyu alan kullanıcının Firebase uid'i (12. hafta)
+  createdAt: number; // oluşturulma zamanı (ms), listeyi sıralamak için
   serviceId: string;
   serviceName: string;
   date: string; // 'GG.AA.YYYY' biçiminde gösterim metni
@@ -26,8 +28,8 @@ export interface Appointment {
   status: AppointmentStatus;
 }
 
-// Randevu eklerken id ve durum otomatik atanır
-export type NewAppointment = Omit<Appointment, 'id' | 'status'>;
+// Randevu eklerken id, durum, kullanıcı ve zaman otomatik atanır
+export type NewAppointment = Omit<Appointment, 'id' | 'status' | 'userId' | 'createdAt'>;
 
 // Nager.Date resmi tatil API'sinin döndürdüğü kayıt (kullandığımız alanlar)
 export interface PublicHoliday {
