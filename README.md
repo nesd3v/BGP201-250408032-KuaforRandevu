@@ -52,8 +52,10 @@ kararlarını vermek ve GitHub'a yüklemek bana aittir. Her hafta eklenen yeni
 
 | Ekran | Açıklama |
 |:---:|:---|
-| <img src="docs/anasayfa.jpeg" width="260"> | **Ana Sayfa**<br>Uygulamanın karşılama ekranıdır. Üstteki koyu kartta salonun tanıtımı ve "Hemen Randevu Al" butonu vardır; butona basınca Hizmetler ekranına geçilir. Altındaki iki kutu toplam hizmet sayısını ve kullanıcının aktif randevu sayısını gösterir. En altta popüler hizmetlerden üçü listelenir, dokununca hizmet detayı açılır. |
-| <img src="docs/hizmetler.jpeg" width="260"> | **Hizmetler**<br>Salonun sunduğu bütün hizmetler listelenir. Her kartta kategori ikonu, hizmet adı, süresi ve fiyatı bulunur. Bir karta dokununca o hizmetin detay ekranı açılır. |
-| <img src="docs/hizmet-detayi.jpeg" width="260"> | **Hizmet Detayı**<br>Seçilen hizmetin kategorisi, adı, açıklaması, süresi ve fiyatı gösterilir. Alttaki "Bu Hizmet İçin Randevu Al" butonu randevu ekranına götürür. |
-| <img src="docs/randevu-al.jpeg" width="260"> | **Randevu Al**<br>Kullanıcı önce yatay kaydırmalı kartlardan gün, sonra saat seçer. Gün ve saat seçilmeden "Randevuyu Onayla" butonu pasif kalır. Onaylayınca randevu kaydedilir ve Randevularım ekranına geçilir. |
-| <img src="docs/randevularim.jpeg" width="260"> | **Randevularım**<br>Alınan randevular kart olarak listelenir. Her kartta hizmet adı, tarih, saat ve fiyat ile "Aktif" veya "İptal" durum etiketi görünür. Aktif randevu "Randevuyu İptal Et" butonuyla iptal edilebilir. Hiç randevu yoksa bilgilendirme mesajı gösterilir. |
+| <img src="docs/giris.jpeg" alt="Giriş" width="260"> | **Giriş**<br>Kullanıcı e-posta ve şifresiyle giriş yapabilir, kayıt olabilir veya misafir olarak devam edebilir. |
+| <img src="docs/anasayfa.jpeg" alt="Ana Sayfa" width="260"> | **Ana Sayfa**<br>Aktif randevu sayısını gösterir. “Hizmetleri İncele” düğmesi hizmet listesini açar. |
+| <img src="docs/hizmetler.jpeg" alt="Hizmetler" width="260"> | **Hizmetler**<br>Kullanıcı hizmetleri adına göre arayabilir, kategoriye göre filtreleyebilir ve süreleriyle ücretlerini karşılaştırabilir. |
+| <img src="docs/hizmet-detayi.jpeg" alt="Hizmet Detayı" width="260"> | **Hizmet Detayı**<br>Seçilen hizmetin açıklaması, süresi ve ücreti gösterilir. “Randevu Al” düğmesi randevu formunu açar. |
+| <img src="docs/randevu-al.jpeg" alt="Randevu Al" width="260"> | **Randevu Al**<br>Kullanıcı gün ve saat seçer, adını ve telefonunu girer. İsterse not ekleyip randevuyu onaylar. |
+| <img src="docs/randevularim.jpeg" alt="Randevularım" width="260"> | **Randevularım**<br>Randevu kartlarında hizmet, tarih, saat, ücret ve durum görünür. Kullanıcı aktif randevularını iptal edebilir. |
+| <img src="docs/profil.jpeg" alt="Profil" width="260"> | **Profil**<br>Kullanıcı hesap bilgilerini ve toplam randevu sayısını görebilir, profil fotoğrafı çekebilir veya çıkış yapabilir. |
