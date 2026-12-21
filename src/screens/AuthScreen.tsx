@@ -19,12 +19,11 @@ export default function AuthScreen() {
 
   const isRegister = mode === 'register';
 
-  // Misafir girişi: hesap yok, anonim Firebase kullanıcısı oluşturulur
-  const handleGuest = async () => {
+  const authenticate = async (action: () => Promise<void>) => {
     setError(null);
     setBusy(true);
     try {
-      await signInAsGuest();
+      await action();
     } catch (e) {
       setError(authErrorMessage(e));
     } finally {
@@ -32,29 +31,10 @@ export default function AuthScreen() {
     }
   };
 
-  const handleSubmit = async () => {
-    setError(null);
-    if (isRegister && name.trim().length < 2) {
-      setError('Lütfen adınızı girin.');
-      return;
-    }
-    if (!email.trim() || !password) {
-      setError('E-posta ve şifre zorunlu.');
-      return;
-    }
-    setBusy(true);
-    try {
-      if (isRegister) {
-        await signUp(name, email, password);
-      } else {
-        await signIn(email, password);
-      }
-      // Başarılı girişten sonra AppNavigator ekranı otomatik değiştirir
-    } catch (e) {
-      setError(authErrorMessage(e));
-    } finally {
-      setBusy(false);
-    }
+  const handleSubmit = () => {
+    if (isRegister && name.trim().length < 2) return setError('Lütfen adınızı girin.');
+    if (!email.trim() || !password) return setError('E-posta ve şifre zorunlu.');
+    authenticate(() => isRegister ? signUp(name, email, password) : signIn(email, password));
   };
 
   return (
@@ -114,7 +94,7 @@ export default function AuthScreen() {
         <CustomButton
           title="Misafir olarak devam et"
           variant="light"
-          onPress={handleGuest}
+          onPress={() => authenticate(signInAsGuest)}
           disabled={busy}
         />
       </ScrollView>

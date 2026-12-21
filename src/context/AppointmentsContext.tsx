@@ -17,6 +17,8 @@ import { useAuth } from './AuthContext';
 
 interface AppointmentsContextValue {
   appointments: Appointment[];
+  status: 'loading' | 'ready' | 'error';
+  retry: () => void;
   addAppointment: (data: NewAppointment) => Promise<void>;
   cancelAppointment: (id: string) => Promise<void>;
   deleteAppointment: (id: string) => Promise<void>;
@@ -30,21 +32,29 @@ export function AppointmentsProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
   const [appointments, setAppointments] = useState<Appointment[]>([]);
 
-  // Kullanıcı değişince (giriş/çıkış) yalnızca onun randevuları canlı dinlenir
+  const [status, setStatus] = useState<AppointmentsContextValue['status']>('loading');
+  const [attempt, setAttempt] = useState(0);
+  const uid = user?.uid;
+
   useEffect(() => {
-    if (!user) {
-      setAppointments([]);
-      return;
-    }
-    const q = query(collection(db, COLLECTION), where('userId', '==', user.uid));
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      const list = snapshot.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Appointment, 'id'>) }));
-      // En yeni randevu en üstte
-      list.sort((a, b) => b.createdAt - a.createdAt);
-      setAppointments(list);
-    });
-    return unsubscribe;
-  }, [user]);
+    setAppointments([]);
+    setStatus('loading');
+    if (!uid) return;
+
+    const q = query(collection(db, COLLECTION), where('userId', '==', uid));
+    return onSnapshot(q, { includeMetadataChanges: true }, (snapshot) => {
+      // Çevrimdışı boş önbellek, kullanıcının randevusu olmadığını göstermez.
+      if (snapshot.empty && snapshot.metadata.fromCache && !snapshot.metadata.hasPendingWrites) {
+        setStatus('error');
+        return;
+      }
+      const list = snapshot.docs.map(d => ({ ...d.data(), id: d.id } as Appointment));
+      setAppointments(list.sort((a, b) => b.createdAt - a.createdAt));
+      setStatus('ready');
+    }, () => setStatus('error'));
+  }, [uid, attempt]);
+
+  const retry = () => setAttempt(n => n + 1);
 
   const addAppointment = async (data: NewAppointment) => {
     if (!user) {
@@ -68,7 +78,7 @@ export function AppointmentsProvider({ children }: { children: ReactNode }) {
 
   return (
     <AppointmentsContext.Provider
-      value={{ appointments, addAppointment, cancelAppointment, deleteAppointment }}
+      value={{ appointments, status, retry, addAppointment, cancelAppointment, deleteAppointment }}
     >
       {children}
     </AppointmentsContext.Provider>

@@ -16,7 +16,12 @@ randevularını görmesini ve iptal etmesini sağlayan React Native mobil uygula
 - [x] Hafta 10: Resmi tatil API'si (kapalı günler)
 - [x] Hafta 11: FlatList + arama/filtreleme
 - [x] Hafta 12: Firebase Authentication (kayıt/giriş/çıkış) + Firestore (ekle/listele/güncelle/sil)
-- [ ] Hafta 13: Hata/yükleniyor/boş liste durumları, (bonus) fotoğraf
+- [x] Hafta 13 — Randevular yüklenirken gösterge, hata halinde tekrar deneme ve boş liste mesajı
+- [x] Bonus — Profil ekranında kamerayla fotoğraf çekme ve izin reddini yönetme
+
+Fotoğraf yalnızca profil ekranı açık kaldığı sürece bellekte gösterilir. Firebase'e gönderilmez.
+Kamera için Expo Go içindeki görüntü seçici kullanılır. Bağımsız derleme için
+`npx expo install expo-image-picker` ile paketi ekleyip uygulamayı yeniden derleyin.
 
 ## Kullanılan kütüphaneler ve API'ler
 React Native (Expo), TypeScript, React Navigation (native-stack, bottom-tabs),
@@ -37,6 +42,7 @@ tasarım düzenlemelerin de fikir sorup, ayrıca Git ve Expo kullanırken
 karşılaştığım hatalarda yönlendirme yapmasını istedim. 12. haftada Firebase
 bağlantısı, kimlik doğrulama (giriş/kayıt/çıkış), Firestore ile randevu
 ekleme/listeleme/iptal/silme ve Profil ekranı kodları da Claude yardımıyla yazıldı.
+13. haftada randevu durumları, kamera izni, profil fotoğrafı ve kod sadeleştirmesi için OpenAI Codex kullandım.
 
 Konuyu seçmek, kodu projeye eklemek, uygulamayı telefonda denemek, tasarım
 kararlarını vermek ve GitHub'a yüklemek bana aittir. Her hafta eklenen yeni

@@ -1,13 +1,14 @@
 import React from 'react';
-import { Alert, ScrollView, StyleSheet, Text } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, StyleSheet, Text } from 'react-native';
 import AppointmentCard from '../components/AppointmentCard';
+import CustomButton from '../components/CustomButton';
 import EmptyView from '../components/EmptyView';
 import { COLORS, FONT_SIZES, FONTS, SPACING } from '../constants/theme';
 import { useAppointments } from '../context/AppointmentsContext';
 
 // Randevularım: Firestore'dan canlı gelen kayıtların listesi. Hiç randevu yoksa bilgilendirme mesajı.
 export default function AppointmentsScreen() {
-  const { appointments, cancelAppointment, deleteAppointment } = useAppointments();
+  const { appointments, status, retry, cancelAppointment, deleteAppointment } = useAppointments();
 
   const run = async (action: () => Promise<void>) => {
     try {
@@ -24,22 +25,37 @@ export default function AppointmentsScreen() {
     ]);
   };
 
+  function renderEmpty() {
+    if (status === 'loading') {
+      return <ActivityIndicator color={COLORS.primary} accessibilityLabel="Randevular yükleniyor" />;
+    }
+    if (status === 'error') {
+      return (
+        <>
+          <EmptyView message="Randevular yüklenemedi. Bağlantınızı kontrol edin." />
+          <CustomButton title="Tekrar dene" onPress={retry} />
+        </>
+      );
+    }
+    return <EmptyView message="Henüz randevunuz yok. Hizmetler ekranından randevu alabilirsiniz." />;
+  }
+
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.title}>Randevularım</Text>
-      {appointments.length === 0 ? (
-        <EmptyView message="Henüz randevunuz bulunmuyor. Hizmetler ekranından randevu alabilirsiniz." />
-      ) : (
-        appointments.map((a) => (
-          <AppointmentCard
-            key={a.id}
-            appointment={a}
-            onCancel={() => run(() => cancelAppointment(a.id))}
-            onDelete={() => confirmDelete(a.id)}
-          />
-        ))
+    <FlatList
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      ListHeaderComponent={<Text style={styles.title}>Randevularım</Text>}
+      ListEmptyComponent={renderEmpty()}
+      data={status === 'ready' ? appointments : []}
+      keyExtractor={item => item.id}
+      renderItem={({ item }) => (
+        <AppointmentCard
+          appointment={item}
+          onCancel={() => run(() => cancelAppointment(item.id))}
+          onDelete={() => confirmDelete(item.id)}
+        />
       )}
-    </ScrollView>
+    />
   );
 }
 

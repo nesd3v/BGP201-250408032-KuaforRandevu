@@ -40,6 +40,7 @@ export default function BookingScreen({ route, navigation }: Props) {
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
 
   // Form alanları ve hata mesajları (9. hafta)
+  const [saving, setSaving] = useState(false);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [note, setNote] = useState('');
@@ -58,10 +59,10 @@ export default function BookingScreen({ route, navigation }: Props) {
     );
   }
 
-  const canConfirm = selectedDate !== null && selectedTime !== null;
+  const canConfirm = !!selectedDate && !!selectedTime && !saving && !holidaysLoading && !holidays[selectedDate];
 
   const handleConfirm = async () => {
-    if (!selectedDate || !selectedTime) return;
+    if (!canConfirm) return;
 
     const nErr = validateName(name);
     const pErr = validatePhone(phone);
@@ -69,8 +70,8 @@ export default function BookingScreen({ route, navigation }: Props) {
     setPhoneError(pErr);
     if (nErr || pErr) return; // hatalı girişte kaydetme, uyarıları göster
 
+    setSaving(true);
     try {
-      // 12. hafta: randevu Firestore'a yazılır ve bitene kadar beklenir
       await addAppointment({
         serviceId: service.id,
         serviceName: service.name,
@@ -84,6 +85,8 @@ export default function BookingScreen({ route, navigation }: Props) {
     } catch {
       Alert.alert('Hata', 'Randevu kaydedilemedi. İnternet bağlantınızı kontrol edin.');
       return;
+    } finally {
+      setSaving(false);
     }
     Alert.alert('Randevu oluşturuldu', `${service.name} - ${selectedDate} ${selectedTime}`);
     navigation.navigate('MainTabs', { screen: 'Appointments' });
@@ -167,7 +170,7 @@ export default function BookingScreen({ route, navigation }: Props) {
           returnKeyType="done"
         />
 
-        <CustomButton title="Randevuyu Onayla" onPress={handleConfirm} disabled={!canConfirm} />
+        <CustomButton title={saving ? 'Kaydediliyor…' : 'Randevuyu Onayla'} onPress={handleConfirm} disabled={!canConfirm} />
       </ScrollView>
     </KeyboardAvoidingView>
   );

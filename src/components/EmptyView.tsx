@@ -1,11 +1,9 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import type { IconName } from '../constants/categoryIcons';
 import { COLORS, FONT_SIZES, FONTS, SPACING } from '../constants/theme';
 
 interface EmptyViewProps {
   message: string;
-  icon?: IconName; // kullanılmıyor; uyumluluk için tutuldu
 }
 
 // Boş liste durumu: ortalanmış serif mesaj

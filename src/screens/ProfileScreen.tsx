@@ -1,5 +1,6 @@
 import React from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import ProfilePhoto from '../components/ProfilePhoto';
 import CustomButton from '../components/CustomButton';
 import { BORDER_WIDTH, COLORS, FONT_SIZES, FONTS, SPACING } from '../constants/theme';
 import { useAppointments } from '../context/AppointmentsContext';
@@ -8,7 +9,7 @@ import { useAuth } from '../context/AuthContext';
 // Profil: giriş yapan kullanıcının bilgileri, randevu sayısı ve çıkış butonu (12. hafta)
 export default function ProfileScreen() {
   const { user, signOut } = useAuth();
-  const { appointments } = useAppointments();
+  const { appointments, status } = useAppointments();
 
   const isGuest = user?.isAnonymous ?? false;
   const displayName = isGuest ? 'Misafir' : user?.displayName || 'Kullanıcı';
@@ -20,40 +21,28 @@ export default function ProfileScreen() {
       : 'Hesabınızdan çıkmak istediğinize emin misiniz?';
     Alert.alert('Çıkış yap', message, [
       { text: 'Vazgeç', style: 'cancel' },
-      { text: 'Çıkış yap', style: 'destructive', onPress: () => signOut() },
+      { text: 'Çıkış yap', style: 'destructive', onPress: () => signOut().catch(() => Alert.alert('Çıkış yapılamadı')) },
     ]);
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.avatar}>
-        <Text style={styles.avatarText}>{initial}</Text>
-      </View>
+    <ScrollView contentContainerStyle={styles.container}>
+      <ProfilePhoto key={user?.uid} initial={initial} />
       <Text style={styles.name}>{displayName}</Text>
       <Text style={styles.email}>{isGuest ? 'Kayıtsız misafir hesabı' : user?.email}</Text>
 
       <View style={styles.box}>
         <Text style={styles.boxLabel}>Toplam randevu</Text>
-        <Text style={styles.boxValue}>{appointments.length}</Text>
+        <Text style={styles.boxValue}>{status === 'ready' ? appointments.length : '—'}</Text>
       </View>
 
       <CustomButton title="Çıkış yap" variant="outline" onPress={handleSignOut} />
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.background, padding: SPACING.lg, paddingTop: SPACING.xl },
-  avatar: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    backgroundColor: COLORS.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-    alignSelf: 'center',
-  },
-  avatarText: { color: COLORS.onPrimary, fontSize: FONT_SIZES.hero, fontFamily: FONTS.serif },
+  container: { flexGrow: 1, backgroundColor: COLORS.background, padding: SPACING.lg, paddingTop: SPACING.xl },
   name: {
     fontSize: FONT_SIZES.title,
     fontFamily: FONTS.serif,

@@ -12,7 +12,7 @@ type Nav = NativeStackNavigationProp<RootStackParamList>;
 // Açılış sekmesi: büyük serif başlık, altın çizgi, kısa tanıtım ve iki eylem.
 export default function HomeScreen() {
   const navigation = useNavigation<Nav>();
-  const { appointments } = useAppointments();
+  const { appointments, status } = useAppointments();
   const activeCount = appointments.filter((a) => a.status === 'Aktif').length;
 
   return (
@@ -23,7 +23,7 @@ export default function HomeScreen() {
       <Text style={styles.body}>
         Hizmetlerimizi inceleyin, size uygun tarih ve saati seçerek randevunuzu oluşturun.
       </Text>
-      <Text style={styles.status}>Aktif randevunuz: {activeCount}</Text>
+      <Text style={styles.status}>Aktif randevunuz: {status === 'ready' ? activeCount : '—'}</Text>
 
       <CustomButton title="Hizmetleri İncele" onPress={() => navigation.navigate('MainTabs', { screen: 'Services' })} />
 
