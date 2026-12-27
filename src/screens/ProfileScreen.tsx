@@ -1,4 +1,3 @@
-import React from 'react';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import ProfilePhoto from '../components/ProfilePhoto';
 import CustomButton from '../components/CustomButton';
@@ -6,7 +5,6 @@ import { BORDER_WIDTH, COLORS, FONT_SIZES, FONTS, SPACING } from '../constants/t
 import { useAppointments } from '../context/AppointmentsContext';
 import { useAuth } from '../context/AuthContext';
 
-// Profil: giriş yapan kullanıcının bilgileri, randevu sayısı ve çıkış butonu (12. hafta)
 export default function ProfileScreen() {
   const { user, signOut } = useAuth();
   const { appointments, status } = useAppointments();

@@ -19,7 +19,6 @@ const TAB_ICONS: Record<keyof TabParamList, IconName> = {
   Profile: 'person-outline',
 };
 
-// Alt menü: koyu zemin, ince üst çizgi, altın aktif sekme
 export default function TabNavigator() {
   return (
     <Tab.Navigator

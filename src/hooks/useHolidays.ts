@@ -2,23 +2,14 @@ import { useCallback, useEffect, useState } from 'react';
 import { fetchHolidays } from '../services/holidayApi';
 import { apiDateToDisplay } from '../utils/dateUtils';
 
-// 'GG.AA.YYYY' -> tatil adı
-export type HolidayMap = Record<string, string>;
+type HolidayMap = Record<string, string>;
 
-interface UseHolidaysResult {
-  holidays: HolidayMap;
-  loading: boolean;
-  error: string | null;
-  refresh: () => void;
-}
-
-// Bu yıl ve gelecek yılın resmi tatillerini getirir (yıl sonunda randevu alınabilsin diye).
-export function useHolidays(): UseHolidaysResult {
+export function useHolidays() {
   const [holidays, setHolidays] = useState<HolidayMap>({});
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
+  const refresh = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -33,15 +24,15 @@ export function useHolidays(): UseHolidaysResult {
       });
       setHolidays(map);
     } catch {
-      setError('Resmi tatil günleri alınamadı. Tüm günler açık gösteriliyor.');
+      setError('Resmi tatil günleri alınamadı. Lütfen tekrar deneyin.');
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    refresh();
+  }, [refresh]);
 
-  return { holidays, loading, error, refresh: load };
+  return { holidays, loading, error, refresh };
 }

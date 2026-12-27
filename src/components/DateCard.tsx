@@ -1,4 +1,3 @@
-import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { BORDER_WIDTH, COLORS, FONT_SIZES, FONTS, RADIUS, SPACING } from '../constants/theme';
 import { DayOption } from '../utils/dateUtils';
@@ -6,11 +5,10 @@ import { DayOption } from '../utils/dateUtils';
 interface DateCardProps {
   day: DayOption;
   selected: boolean;
-  disabled?: boolean; // resmi tatil: seçilemez
+  disabled?: boolean;
   onPress: () => void;
 }
 
-// Gün kutusu. Seçiliyken altın olur. Tatilse "Tatil" yazar.
 export default function DateCard({ day, selected, disabled = false, onPress }: DateCardProps) {
   return (
     <Pressable

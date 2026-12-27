@@ -1,4 +1,3 @@
-import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { BORDER_WIDTH, COLORS, FONT_SIZES, FONTS, SPACING } from '../constants/theme';
 import { Service } from '../types';
@@ -8,7 +7,6 @@ interface ServiceCardProps {
   onPress: () => void;
 }
 
-// Liste satırı: solda serif ad ve kategori, sağda altın fiyat. Alt kenarda ince çizgi.
 export default function ServiceCard({ service, onPress }: ServiceCardProps) {
   return (
     <Pressable style={styles.row} onPress={onPress}>

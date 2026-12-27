@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import CustomButton from '../components/CustomButton';
@@ -8,7 +7,6 @@ import { RootStackParamList } from '../navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ServiceDetail'>;
 
-// Hizmet detayı: kategori, serif ad, açıklama ve altın çizgili bilgi tablosu.
 export default function ServiceDetailScreen({ route, navigation }: Props) {
   const { serviceId } = route.params;
   const service = MOCK_SERVICES.find((s) => s.id === serviceId);

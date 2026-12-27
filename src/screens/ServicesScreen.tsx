@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { FlatList, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -16,21 +16,17 @@ type Filter = 'Tümü' | ServiceCategory;
 
 const FILTERS: Filter[] = ['Tümü', 'Saç', 'Bakım', 'Makyaj', 'Tırnak'];
 
-// 11. hafta: FlatList ile dinamik liste + arama + kategori filtresi
 export default function ServicesScreen() {
   const navigation = useNavigation<Nav>();
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<Filter>('Tümü');
 
-  // Arama metni veya kategori değişince liste yeniden süzülür
-  const filtered = useMemo(() => {
-    const text = search.trim().toLocaleLowerCase('tr');
-    return MOCK_SERVICES.filter((s) => {
-      const matchesCategory = filter === 'Tümü' || s.category === filter;
-      const matchesText = s.name.toLocaleLowerCase('tr').includes(text);
-      return matchesCategory && matchesText;
-    });
-  }, [search, filter]);
+  const text = search.trim().toLocaleLowerCase('tr');
+  const filtered = MOCK_SERVICES.filter(service => {
+    const matchesCategory = filter === 'Tümü' || service.category === filter;
+    const matchesText = service.name.toLocaleLowerCase('tr').includes(text);
+    return matchesCategory && matchesText;
+  });
 
   return (
     <View style={styles.container}>

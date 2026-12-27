@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { BORDER_WIDTH, COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
 
@@ -8,7 +7,6 @@ interface SearchBarProps {
   placeholder?: string;
 }
 
-// İnce çerçeveli arama alanı
 export default function SearchBar({ value, onChangeText, placeholder = 'Ara...' }: SearchBarProps) {
   return (
     <View style={styles.wrap}>

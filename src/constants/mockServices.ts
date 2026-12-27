@@ -1,6 +1,5 @@
 import { Service } from '../types';
 
-// Geçici (sahte) veri. 12. haftada Firestore'dan okunacak.
 export const MOCK_SERVICES: Service[] = [
   {
     id: 's1',

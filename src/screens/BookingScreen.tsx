@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -26,28 +26,25 @@ import { validateName, validatePhone } from '../utils/validation';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Booking'>;
 
-const DAYS = getNextDays(8);
-
 export default function BookingScreen({ route, navigation }: Props) {
+  const [days] = useState(() => getNextDays(8));
   const { serviceId } = route.params;
   const service = MOCK_SERVICES.find((s) => s.id === serviceId);
   const { addAppointment } = useAppointments();
 
-  // 10. hafta: resmi tatil günlerini harici API'den çek (yükleniyor / hata durumları)
   const { holidays, loading: holidaysLoading, error: holidaysError, refresh } = useHolidays();
 
-  const [selectedDate, setSelectedDate] = useState<string | null>(null);
-  const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const [selectedDate, setSelectedDate] = useState('');
+  const [selectedTime, setSelectedTime] = useState('');
 
-  // Form alanları ve hata mesajları (9. hafta)
   const [saving, setSaving] = useState(false);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [note, setNote] = useState('');
-  const [nameError, setNameError] = useState<string | null>(null);
-  const [phoneError, setPhoneError] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const nameError = validateName(name);
+  const phoneError = validatePhone(phone);
 
-  // Enter'a basınca bir sonraki kutuya geçmek için referanslar
   const phoneRef = useRef<TextInputRef>(null);
   const noteRef = useRef<TextInputRef>(null);
 
@@ -59,16 +56,14 @@ export default function BookingScreen({ route, navigation }: Props) {
     );
   }
 
-  const canConfirm = !!selectedDate && !!selectedTime && !saving && !holidaysLoading && !holidays[selectedDate];
+  const canConfirm = selectedDate !== '' && selectedTime !== '' &&
+    !saving && !holidaysLoading && !holidays[selectedDate];
 
   const handleConfirm = async () => {
     if (!canConfirm) return;
 
-    const nErr = validateName(name);
-    const pErr = validatePhone(phone);
-    setNameError(nErr);
-    setPhoneError(pErr);
-    if (nErr || pErr) return; // hatalı girişte kaydetme, uyarıları göster
+    setSubmitted(true);
+    if (nameError || phoneError) return;
 
     setSaving(true);
     try {
@@ -93,7 +88,6 @@ export default function BookingScreen({ route, navigation }: Props) {
   };
 
   return (
-    // Klavye açılınca içerik klavyenin altında kalmasın diye KeyboardAvoidingView
     <KeyboardAvoidingView
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -121,7 +115,7 @@ export default function BookingScreen({ route, navigation }: Props) {
           </Pressable>
         )}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.dateRow}>
-          {DAYS.map((d) => (
+          {days.map((d) => (
             <DateCard
               key={d.date}
               day={d}
@@ -144,7 +138,7 @@ export default function BookingScreen({ route, navigation }: Props) {
           label="Ad Soyad"
           value={name}
           onChangeText={setName}
-          error={nameError}
+          error={submitted ? nameError : null}
           autoCapitalize="words"
           returnKeyType="next"
           onSubmitEditing={() => phoneRef.current?.focus()}
@@ -154,7 +148,7 @@ export default function BookingScreen({ route, navigation }: Props) {
           inputRef={phoneRef}
           value={phone}
           onChangeText={setPhone}
-          error={phoneError}
+          error={submitted ? phoneError : null}
           keyboardType="phone-pad"
           placeholder="05XX XXX XX XX"
           maxLength={14}

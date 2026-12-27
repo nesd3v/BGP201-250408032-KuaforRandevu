@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { COLORS, FONT_SIZES, FONTS, SPACING } from '../constants/theme';
 
@@ -6,7 +5,6 @@ interface EmptyViewProps {
   message: string;
 }
 
-// Boş liste durumu: ortalanmış serif mesaj
 export default function EmptyView({ message }: EmptyViewProps) {
   return (
     <View style={styles.container}>

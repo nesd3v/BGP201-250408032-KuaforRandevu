@@ -1,4 +1,3 @@
-import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -9,7 +8,6 @@ import { RootStackParamList } from '../navigation/types';
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 
-// Açılış sekmesi: büyük serif başlık, altın çizgi, kısa tanıtım ve iki eylem.
 export default function HomeScreen() {
   const navigation = useNavigation<Nav>();
   const { appointments, status } = useAppointments();

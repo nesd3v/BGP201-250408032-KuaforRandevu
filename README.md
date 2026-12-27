@@ -44,6 +44,8 @@ bağlantısı, kimlik doğrulama (giriş/kayıt/çıkış), Firestore ile randev
 ekleme/listeleme/iptal/silme ve Profil ekranı kodları da Claude yardımıyla yazıldı.
 13. haftada randevu durumları, kamera izni, profil fotoğrafı ve kod sadeleştirmesi için OpenAI Codex kullandım.
 
+Sunuma hazırlıkta kodun sadeleştirilmesi ve doğrulama testleri için OpenAI Codex kullandım.
+
 Konuyu seçmek, kodu projeye eklemek, uygulamayı telefonda denemek, tasarım
 kararlarını vermek ve GitHub'a yüklemek bana aittir. Her hafta eklenen yeni
 özelliklerde de aynı yöntemi izleyeceğim ve bu beyanı güncel tutacağım.

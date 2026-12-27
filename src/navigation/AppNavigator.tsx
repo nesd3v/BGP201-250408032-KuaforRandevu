@@ -1,4 +1,3 @@
-import React from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { NavigationContainer, DarkTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -17,7 +16,6 @@ const navTheme = {
   colors: { ...DarkTheme.colors, background: COLORS.background, card: COLORS.background },
 };
 
-// Oturum yoksa yalnızca giriş ekranı; oturum varsa sekmeler ve üstüne açılan ekranlar.
 export default function AppNavigator() {
   const { user, loading } = useAuth();
 

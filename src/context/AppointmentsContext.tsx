@@ -1,4 +1,4 @@
-import React, { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import {
   addDoc,
   collection,
@@ -13,8 +13,6 @@ import { Appointment, NewAppointment } from '../types';
 import { db } from '../services/firebase';
 import { useAuth } from './AuthContext';
 
-// Randevu verisi Firestore'da tutulur (12. hafta). Her kullanıcı yalnızca kendi randevularını görür.
-
 interface AppointmentsContextValue {
   appointments: Appointment[];
   status: 'loading' | 'ready' | 'error';
@@ -26,7 +24,7 @@ interface AppointmentsContextValue {
 
 const AppointmentsContext = createContext<AppointmentsContextValue | undefined>(undefined);
 
-const COLLECTION = 'appointments';
+const appointmentsRef = collection(db, 'appointments');
 
 export function AppointmentsProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
@@ -41,9 +39,9 @@ export function AppointmentsProvider({ children }: { children: ReactNode }) {
     setStatus('loading');
     if (!uid) return;
 
-    const q = query(collection(db, COLLECTION), where('userId', '==', uid));
-    return onSnapshot(q, { includeMetadataChanges: true }, (snapshot) => {
-      // Çevrimdışı boş önbellek, kullanıcının randevusu olmadığını göstermez.
+    const userQuery = query(appointmentsRef, where('userId', '==', uid));
+    return onSnapshot(userQuery, { includeMetadataChanges: true }, (snapshot) => {
+
       if (snapshot.empty && snapshot.metadata.fromCache && !snapshot.metadata.hasPendingWrites) {
         setStatus('error');
         return;
@@ -60,7 +58,7 @@ export function AppointmentsProvider({ children }: { children: ReactNode }) {
     if (!user) {
       throw new Error('Randevu almak için giriş yapmalısınız.');
     }
-    await addDoc(collection(db, COLLECTION), {
+    await addDoc(appointmentsRef, {
       ...data,
       userId: user.uid,
       status: 'Aktif',
@@ -68,13 +66,13 @@ export function AppointmentsProvider({ children }: { children: ReactNode }) {
     });
   };
 
-  const cancelAppointment = async (id: string) => {
-    await updateDoc(doc(db, COLLECTION, id), { status: 'İptal' });
-  };
+  function cancelAppointment(id: string) {
+    return updateDoc(doc(appointmentsRef, id), { status: 'İptal' });
+  }
 
-  const deleteAppointment = async (id: string) => {
-    await deleteDoc(doc(db, COLLECTION, id));
-  };
+  function deleteAppointment(id: string) {
+    return deleteDoc(doc(appointmentsRef, id));
+  }
 
   return (
     <AppointmentsContext.Provider

@@ -1,8 +1,6 @@
-import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { BORDER_WIDTH, COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
 
-// Altın dolgulu ana buton ya da ince altın çerçeveli ikincil buton.
 type Variant = 'primary' | 'outline' | 'light' | 'danger';
 
 interface CustomButtonProps {

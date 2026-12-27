@@ -1,4 +1,3 @@
-import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { BORDER_WIDTH, COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
 
@@ -8,7 +7,6 @@ interface ChipProps {
   onPress: () => void;
 }
 
-// İnce altın çerçeveli etiket. Seçiliyken altın dolgu alır.
 export default function Chip({ label, selected, onPress }: ChipProps) {
   return (
     <Pressable onPress={onPress} style={[styles.chip, selected && styles.selected]}>

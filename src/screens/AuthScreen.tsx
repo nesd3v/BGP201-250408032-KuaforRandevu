@@ -1,41 +1,37 @@
-import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text } from 'react-native';
 import CustomButton from '../components/CustomButton';
 import FormInput from '../components/FormInput';
 import { COLORS, FONT_SIZES, SPACING } from '../constants/theme';
 import { authErrorMessage, useAuth } from '../context/AuthContext';
 
-type Mode = 'login' | 'register';
-
-// Giriş ve kayıt ekranı (12. hafta: Firebase Authentication). Giriş yapılmadan uygulamaya geçilmez.
 export default function AuthScreen() {
   const { signIn, signUp, signInAsGuest } = useAuth();
-  const [mode, setMode] = useState<Mode>('login');
+  const [isRegister, setIsRegister] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const isRegister = mode === 'register';
+  async function handleSubmit(guest = false) {
+    if (!guest) {
+      if (isRegister && name.trim().length < 2) return setError('Lütfen adınızı girin.');
+      if (!email.trim() || !password) return setError('E-posta ve şifre zorunlu.');
+    }
 
-  const authenticate = async (action: () => Promise<void>) => {
     setError(null);
     setBusy(true);
     try {
-      await action();
-    } catch (e) {
-      setError(authErrorMessage(e));
+      if (guest) await signInAsGuest();
+      else if (isRegister) await signUp(name, email, password);
+      else await signIn(email, password);
+    } catch (error) {
+      setError(authErrorMessage(error));
     } finally {
       setBusy(false);
     }
-  };
-
-  const handleSubmit = () => {
-    if (isRegister && name.trim().length < 2) return setError('Lütfen adınızı girin.');
-    if (!email.trim() || !password) return setError('E-posta ve şifre zorunlu.');
-    authenticate(() => isRegister ? signUp(name, email, password) : signIn(email, password));
-  };
+  }
 
   return (
     <KeyboardAvoidingView
@@ -80,7 +76,7 @@ export default function AuthScreen() {
 
         <CustomButton
           title={busy ? 'Lütfen bekleyin...' : isRegister ? 'Kayıt ol' : 'Giriş yap'}
-          onPress={handleSubmit}
+          onPress={() => handleSubmit()}
           disabled={busy}
         />
         <CustomButton
@@ -88,13 +84,13 @@ export default function AuthScreen() {
           variant="outline"
           onPress={() => {
             setError(null);
-            setMode(isRegister ? 'login' : 'register');
+            setIsRegister(!isRegister);
           }}
         />
         <CustomButton
           title="Misafir olarak devam et"
           variant="light"
-          onPress={() => authenticate(signInAsGuest)}
+          onPress={() => handleSubmit(true)}
           disabled={busy}
         />
       </ScrollView>

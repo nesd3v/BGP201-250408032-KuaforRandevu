@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { BORDER_WIDTH, COLORS, FONT_SIZES, FONTS, RADIUS, SPACING } from '../constants/theme';
 import { Appointment } from '../types';
@@ -10,7 +9,6 @@ interface AppointmentCardProps {
   onDelete: () => void;
 }
 
-// Randevu kartı: aktifse iptal, iptal edilmişse silme butonu gösterir.
 export default function AppointmentCard({ appointment, onCancel, onDelete }: AppointmentCardProps) {
   const isActive = appointment.status === 'Aktif';
   return (

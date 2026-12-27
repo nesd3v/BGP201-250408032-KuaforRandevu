@@ -1,4 +1,4 @@
-import React, { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
@@ -10,39 +10,37 @@ import {
 } from 'firebase/auth';
 import { auth } from '../services/firebase';
 
-// Kimlik doğrulama durumu (12. hafta: Firebase Authentication)
+type Profile = Pick<User, 'uid' | 'displayName' | 'email' | 'isAnonymous'>;
 
 interface AuthContextValue {
-  user: User | null;
-  loading: boolean; // oturum durumu ilk kez kontrol edilirken true
+  user: Profile | null;
+  loading: boolean;
   signUp: (name: string, email: string, password: string) => Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
-  signInAsGuest: () => Promise<void>; // anonim giriş (Firebase'de Anonim sağlayıcı açık olmalı)
+  signInAsGuest: () => Promise<void>;
   signOut: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
-  // Profil adı değişince bağlamın yeniden çizilmesi için sayaç
-  const [, setProfileVersion] = useState(0);
 
-  // Oturum her değiştiğinde (giriş, çıkış, uygulama açılışı) bu dinleyici çalışır
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (current) => {
+    return onAuthStateChanged(auth, current => {
       setUser(current);
       setLoading(false);
     });
-    return unsubscribe;
   }, []);
 
   const signUp = async (name: string, email: string, password: string) => {
     const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
     await updateProfile(cred.user, { displayName: name.trim() });
-    // Aynı kullanıcı nesnesi güncellendi; bağlamın yeniden çizilmesini sağlarız
-    setProfileVersion((v) => v + 1);
+    if (auth.currentUser === cred.user) {
+      const { uid, displayName, email, isAnonymous } = cred.user;
+      setUser({ uid, displayName, email, isAnonymous });
+    }
   };
 
   const signIn = async (email: string, password: string) => {
@@ -53,20 +51,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await signInAnonymously(auth);
   };
 
-  const signOut = async () => {
-    await firebaseSignOut(auth);
-  };
+  const signOut = () => firebaseSignOut(auth);
 
   return (
     <AuthContext.Provider
-      value={{
-        user: user ? auth.currentUser : null,
-        loading,
-        signUp,
-        signIn,
-        signInAsGuest,
-        signOut,
-      }}
+      value={{ user, loading, signUp, signIn, signInAsGuest, signOut }}
     >
       {children}
     </AuthContext.Provider>
@@ -81,10 +70,9 @@ export function useAuth(): AuthContextValue {
   return ctx;
 }
 
-// Firebase hata kodlarını kullanıcıya gösterilecek Türkçe mesajlara çevirir
 export function authErrorMessage(error: unknown): string {
   const code = typeof error === 'object' && error !== null && 'code' in error
-    ? String((error as { code: unknown }).code)
+    ? String(error.code)
     : '';
   switch (code) {
     case 'auth/invalid-email':
