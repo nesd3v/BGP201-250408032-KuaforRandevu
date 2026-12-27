@@ -1,3 +1,4 @@
+// Gün, saat ve müşteri bilgilerini alarak randevu oluşturur.
 import { useRef, useState } from 'react';
 import {
   ActivityIndicator,

@@ -1,3 +1,4 @@
+// Randevu bilgilerini ve iptal ya da silme düğmesini gösterir.
 import { StyleSheet, Text, View } from 'react-native';
 import { BORDER_WIDTH, COLORS, FONT_SIZES, FONTS, RADIUS, SPACING } from '../constants/theme';
 import { Appointment } from '../types';

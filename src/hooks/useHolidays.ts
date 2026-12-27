@@ -1,3 +1,4 @@
+// Resmî tatilleri alır ve takvimde kullanılacak şekilde düzenler.
 import { useCallback, useEffect, useState } from 'react';
 import { fetchHolidays } from '../services/holidayApi';
 import { apiDateToDisplay } from '../utils/dateUtils';
@@ -14,6 +15,7 @@ export function useHolidays() {
     setError(null);
     try {
       const year = new Date().getFullYear();
+      // Aralık sonunda takvim ocak ayına uzayabileceği için iki yılın tatillerini alıyoruz.
       const [thisYear, nextYear] = await Promise.all([
         fetchHolidays(year),
         fetchHolidays(year + 1),

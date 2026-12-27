@@ -1,3 +1,4 @@
+// Türkiye’deki resmî tatilleri belirtilen yıl için Nager.Date API’sinden alır.
 import { PublicHoliday } from '../types';
 
 const API_URL = 'https://date.nager.at/api/v3/PublicHolidays';

@@ -1,3 +1,4 @@
+// Randevu takvimindeki bir günü seçilebilir veya kapalı olarak gösterir.
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { BORDER_WIDTH, COLORS, FONT_SIZES, FONTS, RADIUS, SPACING } from '../constants/theme';
 import { DayOption } from '../utils/dateUtils';

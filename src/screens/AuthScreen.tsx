@@ -1,3 +1,4 @@
+// Kayıt olma, giriş yapma ve misafir olarak devam etme seçeneklerini sunar.
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text } from 'react-native';
 import CustomButton from '../components/CustomButton';

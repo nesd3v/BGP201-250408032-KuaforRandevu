@@ -1,3 +1,4 @@
+// Bir hizmetin adını, kategorisini, süresini ve ücretini gösterir.
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { BORDER_WIDTH, COLORS, FONT_SIZES, FONTS, SPACING } from '../constants/theme';
 import { Service } from '../types';

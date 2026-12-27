@@ -1,3 +1,4 @@
+// Aktif randevu sayısını gösterir ve kullanıcıyı hizmetlere yönlendirir.
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';

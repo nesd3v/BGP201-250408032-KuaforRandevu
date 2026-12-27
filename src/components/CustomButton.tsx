@@ -1,3 +1,4 @@
+// Uygulamadaki düğmelerin ortak görünümünü ve davranışını belirler.
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { BORDER_WIDTH, COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
 

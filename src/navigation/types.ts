@@ -1,3 +1,4 @@
+// Ekran adlarını ve ekranlar arasında gönderilebilecek bilgileri tanımlar.
 import type { NavigatorScreenParams } from '@react-navigation/native';
 
 export type RootStackParamList = {

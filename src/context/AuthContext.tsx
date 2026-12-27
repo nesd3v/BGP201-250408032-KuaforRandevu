@@ -1,3 +1,4 @@
+// Firebase ile hesap ve oturum işlemlerini yönetir.
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import {
   createUserWithEmailAndPassword,

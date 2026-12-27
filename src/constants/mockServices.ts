@@ -1,3 +1,4 @@
+// Kuaför hizmetlerini ve randevu saatlerini listeler.
 import { Service } from '../types';
 
 export const MOCK_SERVICES: Service[] = [

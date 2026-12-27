@@ -1,3 +1,4 @@
+// Uygulamanın ortak renklerini, yazı tiplerini ve boşluklarını belirler.
 import { Platform } from 'react-native';
 
 export const COLORS = {

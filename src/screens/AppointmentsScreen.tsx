@@ -1,3 +1,4 @@
+// Randevuları listeler ve kullanıcının onları iptal etmesini veya silmesini sağlar.
 import { ActivityIndicator, Alert, FlatList, StyleSheet, Text } from 'react-native';
 import AppointmentCard from '../components/AppointmentCard';
 import CustomButton from '../components/CustomButton';

@@ -1,3 +1,4 @@
+// Kategori veya saat seçmek için küçük bir düğme gösterir.
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { BORDER_WIDTH, COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
 

@@ -1,3 +1,4 @@
+// Firebase bağlantısını, oturum yönetimini ve Firestore veritabanını başlatır.
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import { Auth, getAuth, getReactNativePersistence, initializeAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';

@@ -1,3 +1,4 @@
+// Hizmet, randevu ve resmî tatil bilgilerinin veri tiplerini tanımlar.
 export type ServiceCategory = 'Saç' | 'Bakım' | 'Makyaj' | 'Tırnak';
 
 export interface Service {

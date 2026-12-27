@@ -1,3 +1,4 @@
+// Hesap bilgilerini, profil fotoğrafını, randevu sayısını ve çıkış düğmesini gösterir.
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import ProfilePhoto from '../components/ProfilePhoto';
 import CustomButton from '../components/CustomButton';

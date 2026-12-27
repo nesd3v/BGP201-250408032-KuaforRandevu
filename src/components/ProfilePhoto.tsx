@@ -1,3 +1,4 @@
+// Kamera izni ister ve çekilen profil fotoğrafını geçici olarak gösterir.
 import { useState } from 'react';
 import { Alert, Image, Linking, StyleSheet, Text, View } from 'react-native';
 import { requireOptionalNativeModule } from 'expo';

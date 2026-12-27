@@ -1,3 +1,4 @@
+// Liste boşken veya yüklenemediğinde açıklayıcı bir mesaj gösterir.
 import { StyleSheet, Text, View } from 'react-native';
 import { COLORS, FONT_SIZES, FONTS, SPACING } from '../constants/theme';
 

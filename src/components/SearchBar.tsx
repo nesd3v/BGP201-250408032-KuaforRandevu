@@ -1,3 +1,4 @@
+// Kullanıcının arama metnini yazdığı kutuyu gösterir.
 import { StyleSheet, TextInput, View } from 'react-native';
 import { BORDER_WIDTH, COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
 

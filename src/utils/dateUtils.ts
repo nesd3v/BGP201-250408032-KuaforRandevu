@@ -1,3 +1,4 @@
+// Pazarları atlayarak randevu günlerini oluşturur ve tarihleri biçimlendirir.
 const DAY_NAMES: string[] = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
 
 const MONTH_NAMES: string[] = [

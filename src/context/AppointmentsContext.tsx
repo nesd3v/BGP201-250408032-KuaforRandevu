@@ -1,3 +1,4 @@
+// Kullanıcının randevularını Firestore üzerinden yönetir ve ekranlarla paylaşır.
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import {
   addDoc,
@@ -40,8 +41,10 @@ export function AppointmentsProvider({ children }: { children: ReactNode }) {
     if (!uid) return;
 
     const userQuery = query(appointmentsRef, where('userId', '==', uid));
+    // Kullanıcı değiştiğinde veya sorgu yeniden denendiğinde React eski dinleyiciyi kapatır.
     return onSnapshot(userQuery, { includeMetadataChanges: true }, (snapshot) => {
 
+      // Önbelleğin boş olması, sunucuda hiç randevu olmadığı anlamına gelmez.
       if (snapshot.empty && snapshot.metadata.fromCache && !snapshot.metadata.hasPendingWrites) {
         setStatus('error');
         return;

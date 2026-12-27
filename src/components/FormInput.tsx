@@ -1,3 +1,4 @@
+// Form alanını etiketi ve varsa hata mesajıyla birlikte gösterir.
 import React from 'react';
 import { StyleSheet, Text, TextInput, TextInputProps, View } from 'react-native';
 import { BORDER_WIDTH, COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';

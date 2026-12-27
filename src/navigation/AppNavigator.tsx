@@ -1,3 +1,4 @@
+// Oturuma göre açılacak ekranları ve ekranlar arası geçişleri belirler.
 import { ActivityIndicator, View } from 'react-native';
 import { NavigationContainer, DarkTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
